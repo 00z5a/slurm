@@ -592,6 +592,9 @@ extern char *get_argument(const char *file, int lineno, const char *line,
 		} else if ((*ptr == '"') || (*ptr == '\'')) {
 			quoted = true;
 			q_char = *(ptr++);
+			/* "" is an empty argument, not the end of the line */
+			if (!argument)
+				argument = xmalloc(strlen(line) + 1);
 			continue;
 		} else if (*ptr == '#') {
 			/* found an un-escaped #, rest of line is a comment */
